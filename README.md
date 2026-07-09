@@ -59,3 +59,45 @@ kubectl logs nginx
 
 Successfully deployed and accessed an Nginx Pod in a local Kubernetes cluster and verified connectivity and logs.
 
+## Deployment Practice
+
+### Objective
+
+Learn how Kubernetes Deployments manage Pods and automatically recover from Pod failures.
+
+### Files
+
+* `deployment.yaml` – Deployment manifest for Nginx
+
+### Commands Used
+
+```bash
+kubectl create -f deployment.yaml
+
+kubectl get deployments
+
+kubectl get pods
+
+kubectl delete pod <pod-name>
+
+kubectl get pods -w
+```
+
+### What I Learned
+
+* Created an Nginx Deployment.
+* Verified that the Deployment created a Pod.
+* Deleted the running Pod manually.
+* Observed that the Deployment automatically created a new Pod.
+* Learned that Deployments provide self-healing by maintaining the desired number of replicas.
+
+### Expected Output
+
+* Deployment status becomes **READY**.
+* Pod status becomes **Running**.
+* After deleting the Pod, Kubernetes automatically creates a replacement Pod.
+
+### Key Concept
+
+A Deployment continuously ensures that the desired number of Pods are running. If a Pod fails or is deleted, Kubernetes automatically creates a new Pod to maintain the application's availability.
+
